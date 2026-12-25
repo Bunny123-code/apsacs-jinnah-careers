@@ -72,7 +72,7 @@
 		const nonTeachingRadioBtn = document.getElementById("non-teaching-job-radio");
 
 		{% if is_teaching_job %}
-			document.getElementById("grade-level-input").value = "{{ job.grade_level }}";
+			document.getElementById("grade-level-input").value = "{{ job.grade_level | safe }}";
 			teachingRadioBtn.checked = true;
 			handleRadioDisplay("job-category", "job-category-container");
 		{% else %}

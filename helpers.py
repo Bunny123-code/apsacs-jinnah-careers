@@ -249,7 +249,7 @@ def validate_job_data(form):
 	if is_teaching_job:
 		grade_level = request.form.get("grade-level")
 		if grade_level not in ("College Section", "Senior Section", "Middle Section", "Junior Section", "Cambridge Section", "Cambridge & Senior Section", "Cambridge & College Section"):
-			return {"is_valid": False, "category": "grade-level", "message": "Is it working?"}
+			return {"is_valid": False, "category": "grade-level", "message": "Invalid selection"}
 	else:
 
 		job_level = request.form.get("job-level")
