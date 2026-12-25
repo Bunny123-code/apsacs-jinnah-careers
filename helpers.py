@@ -7,6 +7,8 @@ from datetime import date, datetime
 from slugify import slugify
 from zoneinfo import ZoneInfo
 
+# Tel: 071-5690101
+# Email: hrheadjinnah@gmail.com
 
 load_dotenv(override=True)
 

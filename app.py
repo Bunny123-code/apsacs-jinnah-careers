@@ -648,6 +648,12 @@ def delete_all_applicants(job_id):
 
 
 
+
+@app.route("/contact-us")
+def contact():
+	return render_template("contact.html")
+
+
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
 
@@ -672,8 +678,6 @@ def admin_login():
 
 
 		db = get_db()
-		db.execute(""" INSERT INTO admins (username, hash) VALUES (?, ?) """, (username, generate_password_hash(password)))
-		db.commit()
 		row = db.execute(""" SELECT * FROM admins WHERE username = ?""", (username, )).fetchone()
 		db.close()
 
@@ -709,4 +713,5 @@ def logout():
 
 	# Redirect user to login form
 	return redirect(url_for("admin_login"))
+
 

@@ -56,7 +56,7 @@
 
 
 {% block navbtn %}
-    <a href="{{ url_for('jobs') }}" class="btn btn-ghost-secondary">Open Roles</a>
+    <a href="{{ url_for('jobs') }}" class="btn btn-ghost-secondary">Job Listing</a>
     {% if session.get("admin_id") %}
         <a href="{{ url_for('logout') }}" class="btn btn-ghost-secondary">Logout</a>
     {% else %}
@@ -115,7 +115,7 @@
 
                 <div class="container-xl mt-6 mb-6">
                     
-                    <a href="{{ url_for('jobs') }}" class="btn btn-lg" id="explore-roles-btn">Explore Open Roles &rarr;</a>
+                    <a href="{{ url_for('jobs') }}" class="btn btn-lg" id="explore-roles-btn">Explore Jobs &rarr;</a>
                 </div>
 
                 <div class="container-xl .join-section mt-4 mb-4">

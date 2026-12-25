@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Contact Us
+{% endblock %}
+
+{% block styles %}
+
+	<style>
+		
+		.label {
+			font-size: 1.5rem;
+		}
+
+		.value {
+			font-size: 1rem;
+		}
+
+		@media (max-width: 767px) {
+			.label {
+				font-size: 1.2rem;
+			}
+		}
+	</style>
+{% endblock %}
+
+
+{% block navbtn %}
+    <a href="{{ url_for('jobs') }}" class="btn btn-ghost-secondary">Job Listing</a>
+{% endblock %}
+
+
+{% block main %}
+	
+	<div class="container-xl pt-6">
+		<div class="row d-flex justify-content-center align-items-center">
+			<div class="col-12 col-md-8 col-lg-6">
+				
+				<div class="card">
+
+
+					<div class="card-title">
+                        <h1 class="pt-4 text-center heading">Contact Us</h1>
+                    </div>
+
+
+                    <div class="card-body">
+                    	
+                    	<div class="d-flex align-items-center gap-5 mb-5">
+                    		<span class="fw-bold label">Telephone:</span>
+                    		<a href="tel:+92715690101" class="value">071-5690101</a>
+                    	</div>
+
+                    	<div class="d-flex align-items-center gap-5 mb-4">
+                    		<span class="fw-bold label">Email:</span>
+                    		<a href="mailto:hrheadjinnah@gmail.com" class="value">hrheadjinnah@gmail.com</a>
+                    	</div>
+
+
+                    </div>
+
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+{% endblock %}
+
