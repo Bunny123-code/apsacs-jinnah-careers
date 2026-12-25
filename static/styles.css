@@ -1,0 +1,95 @@
+:root {
+  /*--tblr-primary: #059669;*/
+  --tblr-primary: #023618;
+  --tblr-primary-fg: white;
+  --tblr-control-checked-bg: var(--tblr-blue);
+}
+
+.form-selectgroup-boxes {
+    --tblr-primary: var(--tblr-blue);
+}
+
+h1 {
+  color: #023618;
+}
+
+h2 {
+  color: #334155;
+}
+
+.footer-paragraph {
+  color: #D6D3CD;
+}
+
+.light-box {
+    background-color: #F2F7F4;
+    border-color: #D5E3DA;
+    padding: 1rem;
+    border-radius: 1rem;
+    color: #1C2B22;
+  }
+
+.pre-line {
+  white-space: pre-line;
+} 
+.status-custom {
+  background-color: #E6F0EA;
+  color: #0B4F27;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+}
+
+.heading {
+    font-size: 3rem;
+    font-weight: bold;
+    /*color: #0A3B24;*/
+    color: #023618;
+}
+
+.footer {
+    /*background-color: #2B2926;*/
+    background-color: #023618;
+    color: #D6D3CD;
+    border-top: 4px solid #146C43;
+}
+
+.page {
+    background-color: #f4f2f3;
+}
+
+
+.brand-name {
+  color: #14532D;
+  font-size: 1.2rem;
+}
+
+
+form {
+  max-width: 40rem; }
+
+button:disabled {
+  cursor: not-allowed !important;
+  pointer-events: auto !important;
+}
+
+
+.card {
+  padding-left: 20px; }
+  .card .card-title {
+    font-size: 1.5rem; }
+
+@media (max-width: 767px) {
+  
+  .card {
+    padding-left: 0; }
+
+  .card .card-title {
+    font-size: 1.2rem; }
+
+
+  .heading {
+    font-size: 2rem;
+  }
+}

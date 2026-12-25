@@ -1,0 +1,130 @@
+{% extends "layout.html" %}
+
+{% from "macros.html" import display_message %}
+
+{% block title %}
+    APSACS Jinnah Careers
+{% endblock %}
+
+
+{% block styles %}
+    <style>
+
+        
+        .section-heading {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #146C43;
+        }
+
+        .section-paragraph {
+            font-size: 1.5rem;
+            color: #334155;
+        }
+
+
+        .join-heading {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2563EB;
+        }
+
+        .join-section {
+            background-color: #F8FAFC;
+        }
+
+        .join-paragraph {
+            font-size: 1.5rem;
+            color: #334155;
+        }
+
+
+        #explore-roles-btn {
+            background-color: #0B3D26;
+            color: white;
+            transition: all 0.1s ease;
+        }
+
+        #explore-roles-btn:hover {
+            background-color: #146C43;
+            color: white;
+        }
+
+    </style>
+{% endblock %}
+
+
+
+{% block navbtn %}
+    <a href="{{ url_for('jobs') }}" class="btn btn-ghost-secondary">Open Roles</a>
+    {% if session.get("admin_id") %}
+        <a href="{{ url_for('logout') }}" class="btn btn-ghost-secondary">Logout</a>
+    {% else %}
+        <a href="{{ url_for('admin_login') }}" class="btn btn-ghost-secondary">Admin Login</a>
+    {% endif %}
+{% endblock %}
+
+{% block logout_btn %}
+{% endblock %}
+
+{% block main %}
+
+        <div class="container-xl text-center">
+            <div class="container-xl">
+            
+                <div class="page-header">
+                    <h1 class="heading pt-5">APSACS JINNAH JOB PORTAL</h1>
+
+                    <p class="section-paragraph mt-3">
+                        Official recruitment portal for Army Public Schools & Colleges System. Empowering educators and staff to shape tomorrow's leaders.
+                    </p>
+
+                    <div class="d-flex pt-6 mt-2 mb-5">
+                        <img class="mx-auto" src="{{ url_for('static', filename='icons/army-public-school-seeklogo.png') }}" height="140" width="140">
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="container-xl p-5">
+
+                <div class="container-xl">
+                    
+                    <h2 class="section-heading pt-4">Vision</h2>
+
+                    <p class="section-paragraph mt-3">
+                        Investing in success for all students
+                    </p>
+                </div>
+
+                <div class="container-xl">
+
+                    <h2 class="section-heading pt-4">Mission</h2>
+
+                    <p class="section-paragraph mt-3">Provide expemplary educational programs of international standards that inspire and prepare all students for success in global environment at affordable price.</p>
+                </div>
+
+
+                <div class="container-xl">
+
+                    <h2 class="section-heading pt-4 mt-3">Build the Future of Education with APSACS</h2>
+
+                    <p class="section-paragraph mt-4">Join a dedicated community of educators and professionals committed to academic excellence, character building, and holistic student development across our campuses.</p>
+                </div>
+
+
+                <div class="container-xl mt-6 mb-6">
+                    
+                    <a href="{{ url_for('jobs') }}" class="btn btn-lg" id="explore-roles-btn">Explore Open Roles &rarr;</a>
+                </div>
+
+                <div class="container-xl .join-section mt-4 mb-4">
+
+                    <h2 class="join-heading pt-4 mt-3 mb-4">Why Join Us?</h2>
+
+                    <p class="join-paragraph mt-4">The APSACS Careers Portal connects passionate teachers, academic leaders, and administrative specialists directly with opportunities across our school network. Whether you are shaping young minds in the classroom or supporting campus operations behind the scenes, your work here directly contributes to the growth of the next generation.</p>
+                </div>
+
+            </div>
+        </div>
+{% endblock %}

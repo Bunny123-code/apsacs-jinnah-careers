@@ -1,0 +1,213 @@
+{% extends "layout.html" %}
+
+
+{% block title %}
+	View Applicantion
+{% endblock %}
+
+
+{% block styles %}
+	
+	<style>
+		h1 {
+			font-size: 2rem;
+		}
+
+		@media (max-width: 767px) {
+			h1 {
+				font-size: 1.5rem;
+			}
+		}
+	</style>
+
+{% endblock %}
+
+
+{% block navbtn %}
+    <a href="{{ url_for('jobs') }}" class="btn btn-ghost-secondary">Job Listing</a>
+{% endblock %}
+
+
+{% block main %}
+	
+	<div class="container-xl">
+		
+		<div class="row">
+
+			<div class="col-12 col-md-8 mx-auto">
+
+				<div class="card p-5">
+					
+					<div class="card-title mb-3">
+                        <h1 class="pt-4 text-center">View Application</h1>
+                    </div>
+
+                    <div class="card-body">
+                    	
+                    	<div class="mb-5">
+
+                    		<h2 class="mb-3">Personal Details</h2>
+
+                    		<div class="datagrid datagrid-cols-2 light-box">
+                    			<div class="datagrid-item">
+                    			
+                    				<div class="datagrid-title">Name</div>
+                    				<div class="datagrid-content fw-semibold">Hashir Bin Qadeer</div>
+                    			</div>
+
+
+                    			<div class="datagrid-item">
+                    			
+                    				<div class="datagrid-title">Father Name</div>
+                    				<div class="datagrid-content">Abdul Qadeer</div>
+                    			</div>
+
+
+                    			<div class="datagrid-item">
+                    			
+                    				<div class="datagrid-title">Phone Number</div>
+                    				<div class="datagrid-content">0300000000</div>
+                    			</div>
+
+
+                    			<div class="datagrid-item">
+                    			
+                    				<div class="datagrid-title">Email</div>
+                    				<div class="datagrid-content">random@email.com</div>
+                    			</div>
+                    		</div>
+
+                    	</div>
+
+
+                    	<div class="mb-5">
+                    	
+                    		<h2 class="mb-3">Qualifications</h2>
+
+                    		<div class="light-box">
+	                    		{% if applicant.highest_qualification == "No Qualification" %}
+	                    			<p class="fw-semibold text-muted">No Qualification</p>
+	                    		{% else %}
+	                    			<div class="container gap-4">                    		
+	                    				<div>
+	                    					<h3 class="mb-3">Highest Qualification:</h3>	
+	                    					<p>Bachelors</p>
+	                    				</div>
+
+	                    				<div>
+	                    					<h3 class="mb-3">Major Subject:</h3>	
+	                    					<p>Computer Science</p>
+	                    				</div>
+	                    			</div>
+	                    		{% endif %}
+	                    	</div>
+
+	               
+                    		
+                    	
+                    	</div>
+
+
+                    	<div class="mb-5">
+                    	
+                    		<h2 class="mb-3">Experiences</h2>
+
+                    		{% if experiences %}
+                    			
+                    			<div class="table-responsive">
+                    				
+	                    			<table class="table table-vcenter">
+	                    				
+	                    				<thead>
+	                    					<tr>
+	                    						<th>Organization Name</th>
+	                    						<th>No. of years worked</th>
+	                    					</tr>
+	                    				</thead>
+
+	                    				<tbody>
+	                    					{% for exp in experiences %}
+	                    						<tr>
+	                    							<td>{{ exp.organization }}</td>
+	                    							<td>{{ exp.years_worked | int if exp.years_worked == (exp.years_worked | int) else exp.years_worked}} years</td>
+	                    						</tr>
+	                    					{% endfor %}
+	                    				</tbody>
+	                    			</table>
+	                    		</div>
+
+	                    	{% else %}
+	                    		<p class="fw-semibold text-muted light-box">No Experience</p>
+	                    	{% endif %}
+
+                    	</div>
+
+                    	{% if applicant.extra_information %}
+                    		<div class="mb-5">
+                    		
+                    			<h2 class="mb-3">Extra Information</h2>
+
+                    			<div class="light-box">
+                    				{{ applicant.extra_information }}
+                    			</div>
+                    		</div>
+                    	{% endif %}
+
+                    	<div class="mb-5">
+                    		
+                    		<h2 class="mb-3">Files</h2>
+
+                    		<div class="d-flex flex-column gap-4">
+                    			<div>
+		                    		 <a href="{{ url_for('view_files', applicant_id=applicant.id, file_type='resume') }}" target="_blank" class="btn btn-outline-primary">
+									    <!-- Tabler Eye/File Icon -->
+									    <svg xmlns="http://w3.org" class="icon icon-tabler icon-tabler-file-text" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+									      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+									      <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+									      <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+									      <path d="M9 9l1 0" />
+									      <path d="M9 13l6 0" />
+									      <path d="M9 17l6 0" />
+									    </svg>
+									    View Resume
+									  </a>
+								</div>
+
+								<div>
+									  <a href="{{ url_for('view_files', applicant_id=applicant.id, file_type='domicile') }}" target="_blank" class="btn btn-outline-primary">
+									    <!-- Tabler Eye/File Icon -->
+									    <svg xmlns="http://w3.org" class="icon icon-tabler icon-tabler-file-text" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+									      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+									      <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+									      <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+									      <path d="M9 9l1 0" />
+									      <path d="M9 13l6 0" />
+									      <path d="M9 17l6 0" />
+									    </svg>
+									    View Domicile
+									  </a>
+								</div>
+							</div>
+
+
+							<div class="mt-4 d-flex justify-content-center align-items-center">
+								<a href="{{ url_for('applicants', job_id=applicant.job_id) }}" class="btn">Back to Applicants</a>
+							</div>
+
+                    	</div>
+
+
+
+                    </div>
+
+
+				</div>
+
+			</div>
+
+		</div>
+
+		 
+	</div>
+
+{% endblock %}

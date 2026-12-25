@@ -1,0 +1,80 @@
+{% macro display_message() %}
+	{% with messages = get_flashed_messages(with_categories=true) %}
+		{% if messages %}
+			{% for category, message in messages %}
+				{% set alert_category = "info" %}
+				{% if category == "success" %}
+					{% set alert_category = "success" %}
+					{% set feedback_category = "valid" %}
+				{% elif category == "failure" %}
+					{% set alert_category = "danger" %}
+					{% set feedback_category = "invalid" %}
+				{% endif %}
+
+				<div class="container-xl alert alert-{{ alert_category }} alert-dismissible mb-3 pt-4 d-flex justify-content-center">
+                    <h2 class="alert-heading mb-2">{{ message }}</h2>
+                	<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="close"></button>
+                </div>
+			{% endfor %}
+		{% endif %}
+	{% endwith %}
+{% endmacro %}
+
+
+{% macro experience_template() %}
+	
+	<div class="experience-row mb-3 pt-1">
+		<div class="row d-flex align-items center justify-content-between">
+	      
+	        <div class="col-lg-8">
+	            <div class="mb-3">
+	              <label class="form-label">Institution/Company Name</label>
+	              <input type="text" class="form-control" name="organization">
+	            </div>
+	        </div>
+
+	        <div class="col-lg-4">
+	            <div class="mb-3">
+	              <label class="form-label">No. of years worked here</label>
+	              <div class="input-group input-group-flat">
+	                <input type="number" min="0.5" step="0.5" class="form-control" name="years-worked">
+	              	<span class="input-group-text">years</span>
+	              </div>
+	            </div>
+	        </div>
+
+	    </div>
+
+	    <div>
+	    	<button type="button" class="btn btn-sm ms-auto remove-experience-btn">Remove Experience</button>
+		</div>
+	</div>
+
+{% endmacro %}
+
+
+{% macro job_closed_message() %}
+    <div class="empty">
+        <div class="empty-icon">
+        
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 10l.01 0" /><path d="M15 10l.01 0" /><path d="M9.5 15.25a3.5 3.5 0 0 1 5 0" /></svg>
+
+        </div>
+
+        <p class="empty-title">Job Closed</p>
+
+        <p class="empty-subtitle text-secondary">
+            Sorry, this job is not accepting appications anymore. The deadline for this job has already passed.
+        </p>
+
+
+        <div class="empty-action">
+
+            <a href="{{ url_for('jobs') }}" class="btn btn-primary">Look Other Jobs</a>
+        </div>
+    </div>
+{% endmacro %}
+
+
+
+

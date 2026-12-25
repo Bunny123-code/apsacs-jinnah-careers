@@ -1,0 +1,10 @@
+flask
+flask-session
+requests
+boto3
+python-dotenv
+werkzeug
+turso-serverless
+python-slugify
+email-validator
+gunicorn

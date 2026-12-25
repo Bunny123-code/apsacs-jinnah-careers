@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-bs-navbar="sticky">
+
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.2/dist/css/tabler.min.css" integrity="sha384-+TS7OjqSlhcgzIIcweirDqFhRQGHKsiqpF30Bfmn7jOGD9YCklOK6/4sJVMvs0TS" crossorigin="anonymous" />
+
+        <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet">
+
+        <title>{% block title %}{% endblock %}</title>
+
+        {% block styles %}{% endblock %}
+    </head>
+
+    <body>
+
+        <div class="page d-flex flex-column min-vh-100">
+
+            <!-- NAVBAR START -->
+            {% block navbar %}
+                <header class="navbar d-print-none" id="topbar">
+                    
+                    <div class="container-xl flex-nowrap justify-content-between align-items-center">
+
+
+                        <!-- BRAND LOGO -->
+                        <h1 class="navbar-brand d-flex align-items-center">
+                            <a href="{{ url_for('index') }}" aria-label="APSACS">
+                                <img src="{{ url_for('static', filename='icons/army-public-school-seeklogo.png') }}" height="40" width="40">
+                            </a>
+
+                            <a href="{{ url_for('index') }}" class="text-decoration-none d-flex align-items-center gap-2">
+                                <span class="fw-bold brand-name">APSACS Careers</span>
+                            </a>
+                        </h1>
+
+                        <div class="navbar-nav flex-row ms-auto">
+                            {% block navbtn %}{% endblock %}
+
+
+                        </div>
+                    </div>
+                </header>
+            {% endblock %}
+            <!-- NAVBAR END -->
+
+
+
+
+            <!-- MAIN CONTENT START -->
+            <main id="content" class="d-flex flex-column flex-fill mb-6 mt-5">
+
+                <div class="page-body">
+
+                    {% block main %}{% endblock %}
+                </div>
+
+            </main>
+            <!-- MAIN CONTENT END -->
+
+
+            <!-- FOOTER START -->
+            {% block footer %}
+                <footer class="footer py-5 mt-6 mt-auto d-print-none">
+                    
+                    <div class="container-xl">
+                        
+                        <div class="row gy-4 d-flex justify-content-between text-center">
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <h4 class="text-white fw-bold mb-2">APSACS Careers</h4>
+
+                                    <p class="small mb-0 footer-paragraph">
+                                        Official recruitment portal for Army Public Schools & Colleges System. Empowering educators and staff to shape tomorrow's leaders.
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <h4 class="text-white fw-bold mb-2">Recruitment Process</h4>
+
+                                    <p class="small mb-0 footer-paragraph">
+                                        All applications are reviewed directly through this portal. Shortlisted candidates will be notified by the administration for interviews and demonstration classes.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-5">
+                                <div class="mb-3">
+                                    <h4 class="text-white fw-bold mb-2">Quick Links</h4>
+
+                                    <ul class="list-unstyled mb-0">
+                                        <li class="mb-2">
+                                            <a href="{{ url_for('index') }}" class="link text-white">Home</a>
+                                        </li>
+                                        <li class="mb-2">
+                                            <a href="{{ url_for('jobs') }}" class="link text-white">Open Roles</a>
+                                        </li>
+                                        <li class="mb-2">
+                                            <a href="{{ url_for('admin_login') }}" class="link text-white">Admin Login</a>
+                                        </li>
+                                        <li class="mb-2">
+                                            <a id="back-to-top-btn" class="link text-white">Back to Top</a>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <ul class="list-inline list-inline-dots mb-0 text-decoration-none">
+                                      <li class="list-inline-item">Copyright © 2027 <a href="{{ url_for('index') }}" class="link text-white">APSACS Careers Portal</a> . All rights reserved.</li>
+                                      <li class="list-inline-item">
+                                        <a href="#" class="link text-white">v1.0.0</a>
+                                      </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </footer>
+            {% endblock %}
+            <!-- FOOTER END -->
+
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.2/dist/js/tabler.min.js" integrity="sha384-QiYZ8+jNbrCKKnkZUbs2z99Gu4lSrflNgYo3PvG1naxQR3XwWFubqmwMyAnGmaVk" crossorigin="anonymous"></script>
+
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+        {% block scripts %}{% endblock %}
+    </body>
+</html>

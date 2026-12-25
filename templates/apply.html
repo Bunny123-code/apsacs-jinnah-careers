@@ -1,0 +1,271 @@
+{% extends "layout.html" %}
+
+{% from "macros.html" import display_message, experience_template, job_closed_message %}
+
+{% block title %}
+	Apply
+{% endblock %}
+
+{% block styles %}
+    
+    <style>
+        
+        h1 {
+            font-size: 2rem;
+        }    
+    </style>
+
+{% endblock %}
+
+{% block navbtn %}
+    <a href="{{ url_for('jobs') }}" class="btn btn-ghost-secondary">View Other Jobs</a>
+{% endblock %}
+
+{% block main %}
+
+    {{ display_message() }}
+    
+    <div class="container-xl">
+
+        {% if job.is_closed %}
+
+            {{ job_closed_message() }}
+            
+        {% else %}
+            <div class="row">
+                <div class="col-12">
+
+                    <form method="post" action="{{ url_for('apply', title_slug=job.title_slug, job_id=job.id) }}" class="card mx-auto" enctype="multipart/form-data">
+     
+                        <div class="card-title">
+                            <h1 class="mb-3 pt-4 fw-bold text-center">Apply for {{ job.title }}</h1>
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <h2 class="mb-4 fw-bold">Personal Details</h2>
+
+                            <div class="mb-3">
+                                <label class="form-label required fw-semibold" for="name-input">Name</label>
+                                <input class="form-control" name="name" id="name-input" type="text" placeholder="Enter your name" autofocus>
+                                <div class="invalid-feedback message-box name-message-box"></div>
+                            </div>
+
+
+                            <div class="mb-3">
+                                <label class="form-label required fw-semibold" for="father-name-input">Father Name</label>
+                                <input class="form-control" name="father-name" id="father-name-input" type="text" placeholder="Enter your father name">
+                                <div class="invalid-feedback message-box father-name-message-box"></div>
+                            </div>
+
+
+                            <div class="mb-3">
+                                <label class="form-label required fw-semibold" for="email-input">Email Address</label>
+                                <input class="form-control" name="email" id="email-input" type="email" placeholder="Enter your email address">
+                                <div class="invalid-feedback message-box email-message-box"></div>
+                            </div>
+
+
+                        	<div class="mb-3">
+                                <label class="form-label required fw-semibold" for="phone-number-input">Phone number</label>
+                                <div class="input-group">
+                                	<span class="input-group-text">0</span>
+                                	<input class="form-control" name="phone" maxlength="16" id="phone-number-input" type="text" placeholder="3000000000">
+                                </div>
+                                <div class="invalid-feedback message-box phone-message-box"></div>
+                            </div>
+
+
+                            <hr>
+
+                            <h2 class="mb-4 fw-bold">Qualifications</h2>
+
+                            <div class="mb-3">
+                                <label class="form-label required fw-semibold" for="highest-qualification-input">What's your highest qualification?</label>
+
+                                <span class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" name="no-qualification" id="highest-qualification-toggle-btn">
+                                    <span class="form-check-label">No Qualification</span>
+                                </span>
+
+                                <div class="mb-3" id="highest-qualification-container">
+                                    <div class="mb-3">
+                                        <select class="form-select" name="highest-qualification" id="highest-qualification-input">
+                                            <option value="" disabled selected>Select Highest Qualification</option>
+                                            <option value="Matriculation">Matriculation</option>
+                                            <option value="Intermediate">Intermediate</option>
+                                            <option value="Bachelors">Bachelors</option>
+                                            <option value="Masters">Masters</option>
+                                            <option value="Masters">Phd</option>
+                                        </select>  
+                                        <div class="invalid-feedback message-box highest-qualification-message-box"></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label required fw-semibold" for="major-subject-input">Major / Subject</label>
+                                        <input class="form-control" type="text" name="major-subject" placeholder="What's your major subject?" id="major-subject-input">
+
+                                        <div class="invalid-feedback message-box major-subject-message-box"></div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <hr>
+
+                            <h2 class="mb-4 fw-bold">Experiences</h2>
+
+                            <div class="mb-3">
+                                <label class="form-label required fw-semibold">Add Experiences</label>
+                                
+                                <span class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" name="no-experience" id="experiences-toggle-btn">
+                                    <span class="form-check-label">No Experience</span>
+                                </span>
+
+                                <div class="mb-3" id="experiences-container">
+                                
+
+                                    <div class="mb-2" id="experiences-list-container"> 
+                                    
+                                    </div>
+
+                                    <div class="d-flex">
+                                        <button type="button" class="btn ms-auto" id="add-experience-btn">
+                    
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon">
+                                              <path d="M12 5l0 14" />
+                                              <path d="M5 12l14 0" />
+                                            </svg> Add
+                                        
+                                        </button>
+
+                                    </div>
+
+                                
+                                <div class="text-muted small d-none" id="experiences-help-box">Max experiences reached. If you want to add more experieces, you can add in Extra Information.</div>
+
+                                <div class="invalid-feedback message-box experiences-message-box"></div>
+                            </div>
+
+
+                            <hr>
+
+                            <h2 class="mb-4 fw-bold">Extra Information</h2>
+
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" for="extra-information-input">Additional Information</label>
+                                <textarea class="form-control" name="extra-information" id="extra-information-input" type="text" rows="4" placeholder="Share with us any additional details about yourself that you want to us to know. Feel free to put anything." autocomplete="off" autofocus></textarea>
+                                <div class="invalid-feedback message-box extra-information-message-box"></div>
+                            </div>
+
+
+                            <hr>
+
+                            <h2 class="mb-4 fw-bold">Upload Files</h2>
+
+                            <div class="mb-3">
+                                
+                                <label class="form-label required fw-semibold" for="resume-input">Upload Resume</label>
+                                <input class="form-control" type="file" id="resume-input" name="resume" accept=".pdf, .docx">
+                                <div class="form-text">Upload CV. Max file size 2MB</div>
+
+                                <div class="invalid-feedback message-box resume-message-box"></div>
+
+                            </div>
+
+                            <div class="mb-3">
+                                
+                                <label class="form-label required fw-semibold" for="domicile-input">Upload Domicile</label>
+                                <input class="form-control" type="file" id="resume-input" name="domicile" accept=".pdf, .docx, .png, .jpg, .jpeg">
+                                <div class="form-text">Upload Domicile. Max file size 2MB</div>
+
+                                <div class="invalid-feedback message-box domicile-message-box"></div>
+
+                            </div>
+
+                            <div class="invalid-feedback message-box files-message-box"></div>
+
+
+                            <div class="form-footer d-flex justify-content-center">
+                                <button type="submit" id="submit-btn" class="btn btn-md btn-primary">Apply</button>
+                            </div>
+                            
+                    </form>
+
+
+
+                </div>
+            </div>
+        {% endif %}
+
+    </div>
+{% endblock %}
+
+
+{% block scripts %}
+    
+    <script>
+
+        const form = document.querySelector("form");
+        handleFormSubmission(form);
+
+        phoneInput = document.getElementById("phone-number-input");
+        phoneInput.addEventListener("input", () => {
+        	
+        	let val = phoneInput.value.trim();
+
+        	if (val.startsWith("+92")) val = val.slice(3);
+        	else if (val.startsWith("92")) val = val.slice(2);
+        	else if (val.startsWith("0")) val = val.slice(1);
+
+            phoneInput.value = val.replace(/\D/g, "").slice(0, 10);
+        });
+
+
+        // Highest qualifiction toggle
+        toggleDisplay(document.getElementById("highest-qualification-container"), document.getElementById("highest-qualification-toggle-btn"));
+
+
+        // Experiences toggle
+        toggleDisplay(document.getElementById("experiences-container"), document.getElementById("experiences-toggle-btn"));
+
+
+        // Handle add experiences
+        const addExpBtn = document.getElementById("add-experience-btn");
+        const expListContainer = document.getElementById("experiences-list-container");
+        const expHelpBox = document.getElementById("experiences-help-box");
+
+        addExpBtn.addEventListener("click", () => {
+
+            
+            expListContainer.insertAdjacentHTML("beforeend", {{ experience_template() | tojson }});
+
+            if (expListContainer.children.length >= 4){
+                expHelpBox.classList.remove("d-none");
+                addExpBtn.classList.add("d-none");
+                return;
+            }
+
+
+        });
+
+        expListContainer.addEventListener("click", (event) => {
+
+            const removeExpBtn = event.target.closest(".remove-experience-btn");
+
+            if (removeExpBtn){
+                removeExpBtn.closest(".experience-row").remove();
+                addExpBtn.classList.remove("d-none");
+                expHelpBox.classList.add("d-none");
+            }
+        });
+
+    </script>
+
+
+{% endblock %}
+

@@ -1,0 +1,87 @@
+{% extends "admin/post_job.html" %}
+
+
+{% block form_title %}
+	Edit {{ job.title }}
+{% endblock %}
+
+
+
+{% block scripts %}
+	
+	{{ super() }}
+
+	<script>
+
+		form.action = "{{ url_for('edit', job_id=job.id) }}";
+		form.querySelector('button[type="submit"]').textContent = "Edit Job Opening";
+
+		const titleInputEl = document.getElementById("job-title-input");
+		titleInputEl.value = {{ job.title | tojson}};
+
+		const summaryInputEl = document.getElementById("job-summary-input");
+		summaryInputEl.value = {{ job.summary | tojson }};
+
+
+		const descriptionInputEl = document.getElementById("job-description-input");
+		descriptionInputEl.value = {{ job.description | tojson }};
+
+		const requirementsInputEl = document.getElementById("job-requirements-input");
+		requirementsInputEl.value = {{ job.requirements | tojson }};
+
+
+		const additionalDetailsInputEl = document.getElementById("additional-details-input");
+		additionalDetailsInputEl.value = {{ job.additional_details | tojson }};
+
+
+		const experienceToggleBtn = document.getElementById("experience-toggle-btn");
+		const experienceContainer = document.getElementById("experience-container");
+
+		{% if not job.experience_years %}
+			experienceToggleBtn.checked = true;
+			experienceContainer.classList.add("d-none");
+		{% else %}
+			experienceToggleBtn.checked = false;
+			experienceContainer.classList.remove("d-none");
+			document.getElementById("experience-years-input").value = "{{ job.experience_years }}";
+		{% endif %}
+
+
+		const salaryToggleBtn = document.getElementById("salary-toggle-btn");
+		const salaryContainer = document.getElementById("salary-container");
+
+		{% if not job.salary %}
+			salaryToggleBtn.checked = true;
+			salaryContainer.classList.add("d-none");
+		{% else %}
+			salaryToggleBtn.checked = false;
+			salaryContainer.classList.remove("d-none");
+			document.getElementById("salary-input").value = "{{ job.salary }}";
+		{% endif %}
+
+
+		document.getElementById("minimum-qualification-input").value = "{{ job.minimum_qualification }}";
+		document.getElementById("job-deadline").value = "{{ job.deadline }}";
+
+		// Additional Fields
+
+		const teachingRadioBtn = document.getElementById("teaching-job-radio");
+		const nonTeachingRadioBtn = document.getElementById("non-teaching-job-radio");
+
+		{% if is_teaching_job %}
+			document.getElementById("grade-level-input").value = "{{ job.grade_level }}";
+			teachingRadioBtn.checked = true;
+			handleRadioDisplay("job-category", "job-category-container");
+		{% else %}
+			document.getElementById("job-level-input").value = "{{ job.job_level }}";
+			document.getElementById("job-type-input").value = "{{ job.job_type }}";
+			nonTeachingRadioBtn.checked = true;
+			handleRadioDisplay("job-category", "job-category-container");
+		{% endif %}
+
+
+	</script>
+
+{% endblock %}
+
+

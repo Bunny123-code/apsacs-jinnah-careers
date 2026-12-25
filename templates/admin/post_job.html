@@ -1,0 +1,266 @@
+{% extends "layout.html" %}
+
+{% from "macros.html" import display_message %}
+
+{% block title %}
+    Post Job Opening
+{% endblock %}
+
+
+{% block styles %}
+    
+    <style>
+        h1 {
+            font-size: 2rem;
+        }
+    </style>
+
+{% endblock %}
+
+
+{% block navbtn %}
+    <a href="{{ url_for('jobs') }}" class="btn btn-ghost-secondary">Back to Jobs</a>
+{% endblock %}
+
+{% block main %}
+
+    {{ display_message() }}
+    
+    <div class="container-xl">
+
+
+        <div class="row">
+            <div class="col-12">
+
+                <form method="post" action="{{ url_for('post_job') }}" class="card mx-auto">
+ 
+                    <div class="card-title">
+                        <h1 class="mb-3 pt-4 fw-bold text-center">{% block form_title %} Post a Job Opening {% endblock %}</h1>
+                    </div>
+
+
+                    <div class="card-body">
+
+                        <h2 class="mb-4 fw-bold">Job Details</h2>
+
+                        <div class="mb-3">
+                            <label class="form-label required fw-semibold" for="job-title-input">Job Title</label>
+                            <input class="form-control" name="job-title" id="job-title-input" type="text" placeholder="Enter job title" autocomplete="off" autofocus>
+                            <div class="invalid-feedback message-box job-title-message-box"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label required fw-semibold" for="job-summary-input">Job Summary</label>
+                            <textarea class="form-control" name="job-summary" id="job-summary-input" type="text" rows="2" placeholder="Enter a short explanation about this role" autocomplete="off" autofocus></textarea>
+                            <div class="invalid-feedback message-box job-summary-message-box"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label required fw-semibold" for="job-description-input">Job Description</label>
+                            <textarea class="form-control" name="job-description" id="job-description-input" type="text" rows="6" placeholder="Enter job description" autocomplete="off" autofocus></textarea>
+                            <div class="invalid-feedback message-box job-description-message-box"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label required fw-semibold" for="job-requirements-input">Job Requirements</label>
+                            <textarea class="form-control" name="job-requirements" id="job-requirements-input" type="text" rows="6" placeholder="List job requirements" autocomplete="off" autofocus></textarea>
+                            <div class="invalid-feedback message-box job-requirements-message-box"></div>
+                        </div>
+
+
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="additional-details-input">Additional Details (Optional)</label>
+                            <textarea class="form-control" name="additional-details" id="additional-details-input" type="text" rows="4" placeholder="Add any additional details about the this role" autocomplete="off" autofocus></textarea>
+                            <div class="invalid-feedback message-box additional-details-message-box"></div>
+                        </div>
+
+
+                        <hr>
+
+                        <h2 class="mb-4 pt-4 fw-bold">Job Eligibility</h2>
+
+                        <div class="mb-3">
+                            <label class="form-label required fw-semibold">Experience Required</label>
+                            
+                            <span class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="no-experience-required" id="experience-toggle-btn">
+                                <span class="form-check-label">No Experience Required</span>
+                            </span>
+
+                            <div class="mb-2 w-50" id="experience-container">
+                            
+                                <div class="input-group">
+                                    <input name="experience-years" type="number" min="1" max="20" class="form-control" id="experience-years-input">
+                                    <span class="input-group-text">years</span>
+                                </div>
+
+                            </div>
+
+                            <div class="invalid-feedback message-box experience-required-message-box"></div>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label required fw-semibold" for="grade-level-input">Minimum Qualification</label>
+                            <select class="form-select" name="minimum-qualification" id="minimum-qualification-input">
+                                <option value="" disabled selected>Select Minimum Qualification</option>
+                                <option value="No Qualification Required">No Qualification Required</option>
+                                <option value="Matriculation">Matriculation</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Bachelors">Bachelors</option>
+                                <option value="Masters">Masters</option>
+                            </select>  
+                            <div class="invalid-feedback message-box minimum-qualification-message-box"></div>
+                        </div>
+
+
+                        <hr>
+                        
+                        <h2 class="mb-4 pt-4 fw-bold">Job Terms and Deadline</h2>
+
+                        <!-- Teaching Toggle  -->
+                        <div class="mb-3">
+                            <label class="form-label required fw-semibold">Select Job Category</label>
+
+                            <div class="form-selectgroup-boxes row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-selectgroup-item">
+                                        <input class="form-selectgroup-input" type="radio" value="1" name="job-category" data-target-container="teaching-container" id="teaching-job-radio">
+                                        <span class="form-selectgroup-label d-flex align-items-center p-3">
+                                             <span class="me-3">
+                                              <span class="form-selectgroup-check"></span>
+                                            </span>
+                                            <span class="form-selectgroup-label-content">
+                                              <span class="form-selectgroup-title strong mb-1">Teaching Job</span>
+                                              <span class="d-block text-secondary">Teacher and staff job</span>
+                                            </span>
+                                        </span>
+                                    </label>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-selectgroup-item">
+                                        <input class="form-selectgroup-input" type="radio" value="0" name="job-category" data-target-container="non-teaching-container" id="non-teaching-job-radio">
+                                        <span class="form-selectgroup-label d-flex align-items-center p-3">
+                                             <span class="me-3">
+                                              <span class="form-selectgroup-check"></span>
+                                            </span>
+                                            <span class="form-selectgroup-label-content">
+                                              <span class="form-selectgroup-title strong mb-1">Non Teaching Job</span>
+                                              <span class="d-block text-secondary">Administration and other job</span>
+                                            </span>
+                                        </span>
+                                    </label>
+                                </div>
+
+                                <div class="invalid-feedback message-box job-category-message-box"></div>
+                            </div>
+                        </div>
+
+                        <div class="job-category-container d-none" id="teaching-container"> 
+                            <div class="mb-3">
+                                <label class="form-label required fw-semibold" for="grade-level-input">Grade Level</label>
+                                <select class="form-select" name="grade-level" id="grade-level-input">
+                                    <option value="" disabled selected>Select Grade Level</option>
+                                    <option value="College Section">College Section</option>
+                                    <option value="Senior Section">Senior Section</option>
+                                    <option value="Middle Section">Middle section</option>
+                                    <option value="Junior Section">Junior section</option>
+                                </select>  
+                                <div class="invalid-feedback message-box grade-level-message-box"></div>
+                            </div>
+                        </div>
+
+                        <div class="job-category-container d-none" id="non-teaching-container">
+
+                            <div class="mb-3">
+                                <label class="form-label required fw-semibold" for="job-level-input">Job Level</label>
+                                <select class="form-select" name="job-level" id="job-level-input">
+                                    <option value="" disabled selected>Select Job Level</option>
+                                    <option value="Entry Level">Entry Level</option>
+                                    <option value="Mid Level">Mid Level</option>
+                                    <option value="Senior Level">Senior Level</option>
+                                </select>  
+                                <div class="invalid-feedback message-box job-level-message-box"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label required fw-semibold" for="job-type-input">Job Type</label>
+                                <select class="form-select" name="job-type" id="job-type-input">
+                                    <option value="" disabled selected>Select Job Type</option>
+                                    <option value="Full-time">Full-time</option>
+                                    <option value="Part-time">Part-time</option>
+                                    <option value="Internship">Internship</option>
+                                </select>  
+                                <div class="invalid-feedback message-box job-type-message-box"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label required fw-semibold">Salary</label>
+                            
+                            <span class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="salary-negotiable" id="salary-toggle-btn">
+                                <span class="form-check-label">Negotiable</span>
+                            </span>
+
+                            <div class="mb-2 w-75" id="salary-container">
+                            
+                                <div class="input-group">
+                                    <span class="input-group-text">Upto</span>
+                                    <input name="salary" type="number" min="1" class="form-control" id="salary-input">
+                                    <span class="input-group-text">PKR</span>
+                                </div>
+
+                            </div>
+
+                            <div class="invalid-feedback message-box salary-message-box"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label required fw-semibold" for="job-deadline">Job Deadline</label>
+                            <input type="date" class="form-control" id="job-deadline" name="job-deadline">
+                            <div class="invalid-feedback message-box job-deadline-message-box"></div>
+                        </div>
+
+                        <div class="form-footer d-flex justify-content-center">
+                            <button type="submit" id="submit-btn" class="btn btn-primary">Post Job</button>
+                        </div>
+                    </div>
+                </form>
+
+
+            </div>
+        </div>
+
+    </div>
+{% endblock %}
+
+
+{% block scripts %}
+    
+    <script>
+
+        const form = document.querySelector("form");
+        handleFormSubmission(form);
+
+
+        // NOTE: Either define experience container and remove from edit.html or use getElementById() here and define in  edit.html
+
+        // Experience toggle
+        toggleDisplay(document.getElementById("experience-container"), document.getElementById("experience-toggle-btn"));
+
+
+        // Salary toggle
+        toggleDisplay(document.getElementById("salary-container"), document.getElementById("salary-toggle-btn"));
+
+
+        handleRadioDisplay("job-category", "job-category-container");
+
+    </script>
+
+
+{% endblock %}
+
