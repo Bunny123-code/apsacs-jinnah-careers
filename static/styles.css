@@ -42,14 +42,12 @@ body {
 }
 
 .heading {
-    font-size: 3rem;
+    font-size: 2rem;
     font-weight: bold;
-    /*color: #0A3B24;*/
     color: #023618;
 }
 
 .footer {
-    /*background-color: #2B2926;*/
     background-color: #023618;
     color: #D6D3CD;
     border-top: 4px solid #146C43;
@@ -90,6 +88,6 @@ button:disabled {
 
 
   .heading {
-    font-size: 2rem;
+    font-size: 1.5rem;
   }
 }

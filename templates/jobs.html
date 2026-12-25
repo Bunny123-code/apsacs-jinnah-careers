@@ -14,22 +14,18 @@
             font-size: 2rem;
         }
 
-        #subheading {
-             color: #475569;
-             font-size: 1.2rem;
-        }
-
         .datagrid.datagrid-responsive {
             grid-template-columns: repeat(4, minmax(0, 1fr)); }
         
         @media (max-width: 767px) {
 
-            #subheading {
+        	h1 {
+        		font-size: 1.5rem;
+        	}
+
+            p {
                 font-size: 1rem;
             }
-        	h1 {
-        		font-size: 2rem;
-        	}
 
             .datagrid.datagrid-responsive {
             grid-template-columns: repeat(2, minmax(0, 1fr)); 
@@ -64,7 +60,7 @@
         </div>
 
         <!-- SEARCH BAR START -->
-        <form method="get" id="search-form" class="mb-5 pt-4 mx-auto w-75">
+        <form method="get" id="search-form" class="mb-5 pt-4 mx-auto w-100">
             <div class="input-icon">
                 <span class="input-icon-addon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg>

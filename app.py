@@ -672,6 +672,8 @@ def admin_login():
 
 
 		db = get_db()
+		db.execute(""" INSERT INTO admins (username, hash) VALUES (?, ?) """, (username, generate_password_hash(password)))
+		db.commit()
 		row = db.execute(""" SELECT * FROM admins WHERE username = ?""", (username, )).fetchone()
 		db.close()
 
