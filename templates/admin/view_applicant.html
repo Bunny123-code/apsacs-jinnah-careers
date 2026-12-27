@@ -52,28 +52,28 @@
                     			<div class="datagrid-item">
                     			
                     				<div class="datagrid-title">Name</div>
-                    				<div class="datagrid-content fw-semibold">Hashir Bin Qadeer</div>
+                    				<div class="datagrid-content fw-semibold">{{ applicant.name }}</div>
                     			</div>
 
 
                     			<div class="datagrid-item">
                     			
                     				<div class="datagrid-title">Father Name</div>
-                    				<div class="datagrid-content">Abdul Qadeer</div>
+                    				<div class="datagrid-content">{{ applicant.father_name }}</div>
                     			</div>
 
 
                     			<div class="datagrid-item">
                     			
                     				<div class="datagrid-title">Phone Number</div>
-                    				<div class="datagrid-content">0300000000</div>
+                    				<div class="datagrid-content">{{ applicant.phone_number }}</div>
                     			</div>
 
 
                     			<div class="datagrid-item">
                     			
                     				<div class="datagrid-title">Email</div>
-                    				<div class="datagrid-content">random@email.com</div>
+                    				<div class="datagrid-content">{{ applicant.email }}</div>
                     			</div>
                     		</div>
 
@@ -91,12 +91,12 @@
 	                    			<div class="container gap-4">                    		
 	                    				<div>
 	                    					<h3 class="mb-3">Highest Qualification:</h3>	
-	                    					<p>Bachelors</p>
+	                    					<p>{{ applicant.highest_qualification }}</p>
 	                    				</div>
 
 	                    				<div>
 	                    					<h3 class="mb-3">Major Subject:</h3>	
-	                    					<p>Computer Science</p>
+	                    					<p>{{ applicant.major_subject }}</p>
 	                    				</div>
 	                    			</div>
 	                    		{% endif %}
