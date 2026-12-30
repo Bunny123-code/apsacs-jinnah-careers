@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .venv/
 venv/"jobs.db" "jobs.db" 
+jobs.db
