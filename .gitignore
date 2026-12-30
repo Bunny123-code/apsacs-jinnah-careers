@@ -3,4 +3,4 @@ flask_session/
 __pycache__/
 *.pyc
 .venv/
-venv/
+venv/"jobs.db" 
