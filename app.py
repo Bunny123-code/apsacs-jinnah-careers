@@ -1,4 +1,4 @@
-from flask import Flask, flash, redirect, render_template, request, session, jsonify, url_for, send_from_directory, abort
+from flask import Flask, flash, redirect, render_template, request, session, jsonify, url_for, send_from_directory, abort, g
 from flask_session import Session
 from helpers import admin_required, get_db, init_db, validate_job_data, validate_uploaded_file, generate_key, upload_file, delete_file, get_view_url, contains_only_alphabets, is_valid_phone, delete_applicants, handle_job_closing, is_closed_job
 import os
@@ -29,7 +29,9 @@ app.config["SESSION_FILE_DIR"] = os.path.join(os.path.dirname(os.path.abspath(__
 app.config["SECRET_KEY"] = os.environ.get("SECRET_SESSION_KEY")
 
 Session(app)
-init_db()
+
+with app.app_context():
+	init_db()
 
 @app.after_request
 def after_request(response):
@@ -38,6 +40,15 @@ def after_request(response):
 	response.headers["Expires"] = 0
 	response.headers["Pragma"] = "no-cache"
 	return response
+
+
+
+@app.teardown_appcontext
+def close_db(exception=None):
+	db = g.pop("db", None)
+
+	if db is not None:
+		db.close()
 
 
 
@@ -61,7 +72,6 @@ def view_files(applicant_id, file_type):
 		abort(400)
 
 	row = db.execute(""" SELECT resume_key, domicile_key FROM applicants WHERE id = ? """, (applicant_id, )).fetchone()
-	db.close()
 
 	if not row or not row[row_key]:
 		return abort(400)
@@ -72,33 +82,26 @@ def view_files(applicant_id, file_type):
 
 @app.route("/")
 def index():
-	init_db()
-	
 	handle_job_closing()
 	return render_template("index.html")
 
 
 @app.route("/jobs")
 def jobs():
-	init_db()
 
 	handle_job_closing()
 
 	db = get_db()
 	jobs = db.execute(""" SELECT * FROM jobs """).fetchall()
-	db.close()
 
 	return render_template("jobs.html", jobs=jobs)
 
 
 @app.route("/admin/post-a-job", methods=["GET", "POST"])
+@admin_required
 def post_job():
 
 	if request.method == "POST":
-
-		# Create tables 
-		init_db()
-
 
 		# Validate job data
 		validation = validate_job_data(request.form) 
@@ -168,8 +171,7 @@ def post_job():
 		
 		""", data_tuple)
 
-		db.commit()
-		db.close()       
+		db.commit()  
 
 		flash("Job opening listed successfully!", "success")
 		return jsonify({"redirect": url_for("jobs")}), 200
@@ -180,9 +182,14 @@ def post_job():
 
 
 @app.route("/admin/edit/<job_id>", methods=["GET", "POST"])
+@admin_required
 def edit(job_id):
 
 	db = get_db()
+
+	job = db.execute(""" SELECT * FROM jobs WHERE id = ? """, (job_id, )).fetchone()
+	if not job:
+		abort(404)
 
 	if request.method == "POST":
 		
@@ -240,7 +247,6 @@ def edit(job_id):
 		""", data_tuple)
 
 		db.commit()
-		db.close()       
 
 		flash("Job opening updated successfully!", "success")
 		return jsonify({"redirect": url_for("jobs")}), 200
@@ -248,7 +254,6 @@ def edit(job_id):
 
 	else:
 		row = db.execute(""" SELECT * FROM jobs WHERE id = ? """, (job_id,)).fetchone()
-		db.close()
 		return render_template("admin/edit.html", job=row, is_teaching_job=row["is_teaching_job"])
 
 
@@ -257,21 +262,26 @@ def edit(job_id):
 
 @app.route("/jobs/<job_id>/<title_slug>/details")
 def job_details(job_id, title_slug):
+	
 	handle_job_closing()
+
+	db = get_db()
+	job = db.execute(""" SELECT * FROM jobs WHERE id = ? """, (job_id,)).fetchone()	
+
+	if not job:
+		abort(404)
+
 
 	# Handle edge case
 	if is_closed_job(job_id):
 		return redirect(url_for("apply", job_id=job_id, title_slug=title_slug))
 	
-	db = get_db()
-	job_details = db.execute(""" SELECT * FROM jobs WHERE id = ? """, (job_id,)).fetchone()
-	db.close()
 
-	deadline = job_details["deadline"]
+	deadline = job["deadline"]
 
 	deadline_formatted = datetime.strftime(datetime.strptime(deadline, "%Y-%m-%d"), "%b %d, %Y")
 
-	return render_template("job_details.html", job=job_details, deadline=deadline_formatted)
+	return render_template("job_details.html", job=job, deadline=deadline_formatted)
 
 
 
@@ -282,6 +292,13 @@ def delete_job():
 
 	job_id = request.form.get("job-id")
 
+	db = get_db()
+	job = db.execute(""" SELECT * FROM jobs WHERE id = ? """, (job_id, )).fetchone()
+	if not job:
+		flash("Job already deleted!", "failure")
+		return redirect(url_for("jobs"))
+
+
 	try:
 		delete_applicants(job_id)
 	except Exception:
@@ -289,10 +306,8 @@ def delete_job():
 		return redirect(url_for("jobs"))
 
 
-	db = get_db()
 	db.execute(""" DELETE FROM jobs WHERE id = ? """, (job_id,))
 	db.commit()
-	db.close()
 
 
 	flash("Job opening deleted successfully!", "success")
@@ -306,13 +321,17 @@ def apply(job_id, title_slug):
 
 	db = get_db()
 
+	job = db.execute(""" SELECT * FROM jobs WHERE id = ? """, (job_id, )).fetchone()
+	if not job:
+		flash("This job no longer exists!", "failure")
+		return redirect(url_for("jobs"))
+
+
 	if request.method == "POST":
 
 		# Handle edge case
 		if is_closed_job(job_id):
 			return jsonify({"redirect": url_for("apply", job_id=job_id, title_slug=title_slug)}), 400
-
-		init_db()
 
 		# Validate data
 		name  = request.form.get("name").strip()
@@ -367,7 +386,7 @@ def apply(job_id, title_slug):
 		try:
 			email_info = validate_email(email, check_deliverability=True)
 			email = email_info.normalized
-		except EmailNotValidError:
+		except EmailNotValidError:	
 			return jsonify({
 				"redirect": False,
 				"error": {"category": "email", "message": "Invalid email"}
@@ -480,7 +499,6 @@ def apply(job_id, title_slug):
 		resume_key = generate_key("resume", resume_result["ext"])
 		domicile_key = generate_key("domicile", domicile_result["ext"])
 
-
 		# Handle edge case: if job is deleted while applicant is submitting
 		row = db.execute(""" SELECT * FROM jobs WHERE id = ? """, (job_id, )).fetchone()
 		if not row:
@@ -506,10 +524,10 @@ def apply(job_id, title_slug):
 						delete_file(key)
 					except Exception:
 						flash("Something went wrong. Please try again.", "failure")
-						return jsonify({"redirect": url_for("apply")}), 400         
-			
+						return jsonify({"redirect": url_for("apply", title_slug=title_slug, job_id=job_id)}), 400         
+		
 			flash("Something went wrong. Please try again.", "failure")
-			return jsonify({"redirect": url_for("apply")}), 400
+			return jsonify({"redirect": url_for("apply", title_slug=title_slug, job_id=job_id)}), 400
 
 
 		# Upload data to database 
@@ -548,14 +566,11 @@ def apply(job_id, title_slug):
 			db.commit()
 
 
-		db.close()
-
 		flash("Applied for the job successfully!", "success")
 		return jsonify({"redirect": url_for("jobs")}), 200
 
 	else:
 		row = db.execute(""" SELECT * FROM jobs WHERE id = ? """, (job_id,)).fetchone()
-		db.close()
 		return render_template("apply.html", job=row)
 
 
@@ -565,6 +580,11 @@ def applicants(job_id):
 	
 	db = get_db()
 
+	job = db.execute(""" SELECT * FROM jobs WHERE id = ? """, (job_id,)).fetchone()
+	if not job:
+		abort(404)
+
+
 	applicants = db.execute(""" SELECT * FROM applicants WHERE job_id = ? """, job_id).fetchall()
 
 	rows = db.execute(""" SELECT applicant_id, SUM(years_worked) AS total_experience_years
@@ -573,7 +593,6 @@ def applicants(job_id):
 		""").fetchall()
 
 	total_applicants = db.execute(""" SELECT COUNT(id) as total_applicants FROM applicants """).fetchone()["total_applicants"]
-	db.close()
 
 	total_experiences = {}
 
@@ -591,6 +610,10 @@ def view_applicantion(applicant_id):
 	
 	db = get_db()
 	applicant_information = db.execute(""" SELECT * FROM applicants WHERE id = ? """, (applicant_id, )).fetchone()
+
+	if not applicant_information:
+		abort(404)
+
 	applicant_experiences = db.execute(""" SELECT * FROM applicant_experiences WHERE applicant_id = ? """, (applicant_id, )).fetchall()
 
 	return render_template("admin/view_applicant.html", applicant=applicant_information, experiences=applicant_experiences)
@@ -603,10 +626,14 @@ def delete_applicant():
 
 	applicant_id = request.form.get("applicant-id")
 
-
 	db = get_db()
 
 	row = db.execute(""" SELECT * FROM applicants WHERE id = ? """, (applicant_id, )).fetchone()
+
+	if not row:
+		flash("Applicant already deleted!", "failure")
+		return redirect(url_for("applicants"))
+
 
 	# Delete files
 
@@ -621,15 +648,23 @@ def delete_applicant():
 
 	db.execute(""" DELETE FROM applicants WHERE id = ? """, (applicant_id, ))
 	db.commit()
-	db.close()
 
 	flash("Applicant deleted successfully!", "success")
 	return redirect(url_for("applicants", job_id=row["job_id"]))
 
 
+
+
 @app.route("/jobs/<job_id>/delete-all-applicants/", methods=["POST"])
 @admin_required
 def delete_all_applicants(job_id):
+
+	db = get_db()
+
+	job = db.execute(""" SELECT * FROM jobs WHERE id = ? """, (job_id, )).fetchone()
+	if not job:
+		abort(404)
+
 
 	try:
 		delete_applicants(job_id)
@@ -638,10 +673,8 @@ def delete_all_applicants(job_id):
 		return redirect(url_for("applicants", job_id=job_id))
 
 
-	db = get_db()
 	db.execute(""" DELETE FROM applicants WHERE job_id = ? """, (job_id, ))
 	db.commit()
-	db.close()
 
 	flash("All applicants deleted successfully!", "success")
 	return redirect(url_for("jobs"))
@@ -679,7 +712,6 @@ def admin_login():
 
 		db = get_db()
 		row = db.execute(""" SELECT * FROM admins WHERE username = ?""", (username, )).fetchone()
-		db.close()
 
 		if not row:
 			return jsonify({

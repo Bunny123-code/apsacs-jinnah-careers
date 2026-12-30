@@ -85,16 +85,18 @@ def dict_factory(cursor, row):
 
 def get_db():
 	
-	# Connect database
-	conn = turso_serverless.connect(
-		os.environ.get("TURSO_DATABASE_URL"),
-		auth_token=os.environ.get("TURSO_AUTH_TOKEN")
-		)
+	if "db" not in g:	
+		# Connect database
+		conn = turso_serverless.connect(
+			os.environ.get("TURSO_DATABASE_URL"),
+			auth_token=os.environ.get("TURSO_AUTH_TOKEN")
+			)
 
-	conn.execute("PRAGMA foreign_keys = ON;")
-	conn.row_factory = dict_factory
-	return conn
+		conn.execute("PRAGMA foreign_keys = ON;")
+		conn.row_factory = dict_factory
+		g.db = conn
 
+	return g.db
 
 def init_db():
 	db = get_db()
@@ -159,7 +161,6 @@ def init_db():
 	
 	db.commit()
 
-	db.close()
 
 
 def get_unique_filename(ext):
@@ -387,7 +388,6 @@ def is_valid_phone(phone):
 def delete_applicants(job_id):
 	db = get_db()
 	applicants = db.execute(""" SELECT * FROM applicants WHERE job_id = ? """, (job_id,)).fetchall()
-	db.close()
 	
 	keys = []
 	for applicant in applicants:
@@ -407,7 +407,6 @@ def handle_job_closing():
 	db.execute(""" UPDATE jobs SET is_closed = ? WHERE deadline < ? """, (1, str(today_pkt)))
 	db.commit()
 
-	db.close()
 
 
 
@@ -415,7 +414,6 @@ def is_closed_job(job_id):
 
 	db = get_db()
 	is_closed = db.execute(""" SELECT is_closed FROM jobs WHERE id = ? """, (job_id, )).fetchone()["is_closed"]
-	db.close()
 
 	if is_closed:
 		return True
