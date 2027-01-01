@@ -1,6 +1,6 @@
 from flask import Flask, flash, redirect, render_template, request, session, jsonify, url_for, send_from_directory, abort, g
 from flask_session import Session
-from helpers import admin_required, get_db, init_db, validate_job_data, validate_uploaded_file, generate_key, upload_file, delete_file, get_view_url, contains_only_alphabets, is_valid_phone, delete_applicants, handle_job_closing, is_closed_job
+from helpers import admin_required, get_db, init_db, validate_job_data, validate_uploaded_file, generate_key, upload_file, delete_file, get_view_url, contains_only_alphabets, is_valid_phone, delete_applicants, is_closed_job
 import os
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import timedelta, datetime
@@ -82,14 +82,11 @@ def view_files(applicant_id, file_type):
 
 @app.route("/")
 def index():
-	handle_job_closing()
 	return render_template("index.html")
 
 
 @app.route("/jobs")
 def jobs():
-
-	handle_job_closing()
 
 	db = get_db()
 	jobs = db.execute(""" SELECT * FROM jobs """).fetchall()
@@ -221,6 +218,7 @@ def edit(job_id):
 			validation["minimum_qualification"],
 			validation["job_deadline"],
 			validation["is_teaching_job"],
+			is_closed_job(job_id),
 			job_id
 		)
 
@@ -240,7 +238,8 @@ def edit(job_id):
 			job_type = ?,
 			minimum_qualification = ?,
 			deadline = ?,
-			is_teaching_job = ?
+			is_teaching_job = ?,
+			is_closed = ?
 
 			WHERE id = ?
 
@@ -263,7 +262,6 @@ def edit(job_id):
 @app.route("/jobs/<job_id>/<title_slug>/details")
 def job_details(job_id, title_slug):
 	
-	handle_job_closing()
 
 	db = get_db()
 	job = db.execute(""" SELECT * FROM jobs WHERE id = ? """, (job_id,)).fetchone()	
@@ -317,7 +315,6 @@ def delete_job():
 @app.route("/jobs/<job_id>/<title_slug>/apply", methods=["GET", "POST"])
 def apply(job_id, title_slug):
 
-	handle_job_closing()
 
 	db = get_db()
 

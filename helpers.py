@@ -398,24 +398,16 @@ def delete_applicants(job_id):
 
 
 
-def handle_job_closing():
-
-	today_pkt = datetime.now(ZoneInfo("Asia/Karachi")).date()
-
-	db = get_db()
-
-	db.execute(""" UPDATE jobs SET is_closed = ? WHERE deadline < ? """, (1, str(today_pkt)))
-	db.commit()
-
-
 
 
 def is_closed_job(job_id):
 
 	db = get_db()
-	is_closed = db.execute(""" SELECT is_closed FROM jobs WHERE id = ? """, (job_id, )).fetchone()["is_closed"]
+	deadline = db.execute(""" SELECT deadline FROM jobs WHERE id = ? """, (job_id, )).fetchone()["deadline"]
 
-	if is_closed:
+	today_pkt = datetime.now(ZoneInfo("Asia/Karachi")).date()
+
+	if deadline < str(today_pkt):
 		return True
 
 	return False
