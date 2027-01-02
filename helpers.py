@@ -10,16 +10,21 @@ from zoneinfo import ZoneInfo
 
 load_dotenv(override=True)
 
+def env(name):
+    return os.environ.get(f"{name}_DEMO") or os.environ.get(name)
 
-BUCKET = os.getenv("R2_BUCKET_NAME")
+IS_DEMO = os.environ.get("TURSO_DATABASE_URL_DEMO") is not None
+
+
+BUCKET = env("R2_BUCKET_NAME")
 
 # Configure S3 client
 s3 = boto3.client(
-	service_name="s3",
-	endpoint_url=os.getenv("S3_API_KEY"),
-	aws_access_key_id=os.getenv("S3_ACCESS_KEY_ID"),
-	aws_secret_access_key=os.getenv("S3_SECRET_ACCESS_KEY"),
-	region_name="auto",
+    service_name="s3",
+    endpoint_url=env("S3_API_KEY"),
+    aws_access_key_id=env("S3_ACCESS_KEY_ID"),
+    aws_secret_access_key=env("S3_SECRET_ACCESS_KEY"),
+    region_name="auto",
 )
 
 
@@ -61,20 +66,23 @@ def delete_multiple_files(keys_list):
 		if "Errors" in response:
 			raise Exception("Failed to delete some files from R2")
 
+
 def admin_required(f):
+
 	"""
 	Decorate routes to require login.
 
 	https://flask.palletsprojects.com/en/latest/patterns/viewdecorators/
 	"""
-
-	@wraps(f)
-	def decorated_function(*args, **kwargs):
-		if session.get("admin_id") is None:
-			return redirect(url_for("admin_login"))
-		return f(*args, **kwargs)
-
-	return decorated_function
+    
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if IS_DEMO:
+            session["admin_id"] = "0"
+        if session.get("admin_id") is None:
+            return redirect(url_for("admin_login"))
+        return f(*args, **kwargs)
+    return decorated_function
 
 
 # Converts turso tuples into dicts
@@ -88,8 +96,8 @@ def get_db():
 	if "db" not in g:	
 		# Connect database
 		conn = turso_serverless.connect(
-			os.environ.get("TURSO_DATABASE_URL"),
-			auth_token=os.environ.get("TURSO_AUTH_TOKEN")
+			env("TURSO_DATABASE_URL"),
+			auth_token=env("TURSO_AUTH_TOKEN")
 			)
 
 		conn.execute("PRAGMA foreign_keys = ON;")
@@ -116,7 +124,6 @@ def init_db():
 		job_type TEXT,
 		minimum_qualification TEXT NOT NULL,
 		deadline TEXT NOT NULL CHECK( DATE(deadline, '+0 days') = deadline),
-		is_closed INTEGER NOT NULL CHECK (is_closed IN (0, 1)) DEFAULT 0,
 		is_teaching_job INTEGER NOT NULL CHECK (is_teaching_job IN (0, 1))
 		)
 	""")
