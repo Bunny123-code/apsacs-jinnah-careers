@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 load_dotenv(override=True)
 
 def env(name):
-    return os.environ.get(f"{name}_DEMO") or os.environ.get(name)
+	return os.environ.get(f"{name}_DEMO") or os.environ.get(name)
 
 IS_DEMO = os.environ.get("TURSO_DATABASE_URL_DEMO") is not None
 
@@ -20,11 +20,11 @@ BUCKET = env("R2_BUCKET_NAME")
 
 # Configure S3 client
 s3 = boto3.client(
-    service_name="s3",
-    endpoint_url=env("S3_API_KEY"),
-    aws_access_key_id=env("S3_ACCESS_KEY_ID"),
-    aws_secret_access_key=env("S3_SECRET_ACCESS_KEY"),
-    region_name="auto",
+	service_name="s3",
+	endpoint_url=env("S3_API_KEY"),
+	aws_access_key_id=env("S3_ACCESS_KEY_ID"),
+	aws_secret_access_key=env("S3_SECRET_ACCESS_KEY"),
+	region_name="auto",
 )
 
 
@@ -74,15 +74,15 @@ def admin_required(f):
 
 	https://flask.palletsprojects.com/en/latest/patterns/viewdecorators/
 	"""
-    
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        if IS_DEMO:
-            session["admin_id"] = "0"
-        if session.get("admin_id") is None:
-            return redirect(url_for("admin_login"))
-        return f(*args, **kwargs)
-    return decorated_function
+	
+	@wraps(f)
+	def decorated_function(*args, **kwargs):
+		if IS_DEMO:
+			session["admin_id"] = "0"
+		if session.get("admin_id") is None:
+			return redirect(url_for("admin_login"))
+		return f(*args, **kwargs)
+	return decorated_function
 
 
 # Converts turso tuples into dicts
