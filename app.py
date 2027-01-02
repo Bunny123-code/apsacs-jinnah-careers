@@ -1,6 +1,6 @@
 from flask import Flask, flash, redirect, render_template, request, session, jsonify, url_for, send_from_directory, abort, g
 from flask_session import Session
-from helpers import admin_required, get_db, init_db, validate_job_data, validate_uploaded_file, generate_key, upload_file, delete_file, get_view_url, contains_only_alphabets, is_valid_phone, delete_applicants, is_closed_job
+from helpers import admin_required, get_db, init_db, validate_job_data, validate_uploaded_file, generate_key, upload_file, delete_file, get_view_url, contains_only_alphabets, is_valid_phone, delete_applicants, is_closed_job, is_demo
 import os
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import timedelta, datetime
@@ -40,6 +40,12 @@ def after_request(response):
 	response.headers["Expires"] = 0
 	response.headers["Pragma"] = "no-cache"
 	return response
+
+
+@app.before_request
+def auto_login_demo():
+    if is_demo():
+        session["admin_id"] = "1"
 
 
 

@@ -11,10 +11,11 @@ from zoneinfo import ZoneInfo
 load_dotenv(override=True)
 
 def env(name):
+
 	return os.environ.get(f"{name}_DEMO") or os.environ.get(name)
 
-IS_DEMO = os.environ.get("TURSO_DATABASE_URL_DEMO") is not None
-
+def is_demo():
+ 	return os.environ.get("TURSO_DATABASE_URL_DEMO") is not None
 
 BUCKET = env("R2_BUCKET_NAME")
 
